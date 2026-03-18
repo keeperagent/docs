@@ -1,0 +1,493 @@
+@import url('https://fonts.googleapis.com/css2?family=Fragment+Mono:ital@0;1&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap');
+
+/* Global font family */
+* {
+  font-family: "Fragment Mono", monospace !important;
+}
+
+/* Tip / callout components font size */
+[data-component-part="callout-content"],
+[data-component-part="callout-content"] * {
+  font-size: 0.875rem !important; /* 14px */
+}
+
+/* Search bar in navbar */
+[class*="SearchButton"],
+[class*="search-button"],
+[id*="search-bar"],
+button[class*="search"],
+[class*="NavSearch"],
+[class*="SearchBar"],
+header button[aria-label*="Search"],
+header button[aria-label*="search"],
+#navbar button[aria-label*="Search"],
+#navbar button[aria-label*="search"] {
+  background-color: transparent !important;
+  border: 1px solid rgba(0, 0, 0, 0.25) !important;
+  border-radius: 9999px !important;
+  color: rgba(156, 163, 175, 1) !important;
+  padding: 0.375rem 1rem !important;
+  width: 100% !important;
+  max-width: 480px !important;
+}
+
+.dark [class*="SearchButton"],
+.dark [class*="search-button"],
+.dark [id*="search-bar"],
+.dark button[class*="search"],
+.dark [class*="NavSearch"],
+.dark [class*="SearchBar"],
+.dark header button[aria-label*="Search"],
+.dark header button[aria-label*="search"],
+.dark #navbar button[aria-label*="Search"],
+.dark #navbar button[aria-label*="search"] {
+  border-color: rgba(255, 255, 255, 0.18) !important;
+  background-color: transparent !important;
+}
+
+[class*="SearchButton"]:hover,
+header button[aria-label*="Search"]:hover,
+#navbar button[aria-label*="Search"]:hover {
+  background-color: rgba(255, 255, 255, 0.05) !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+}
+
+/* Increase sidebar font size */
+#sidebar,
+#sidebar-content,
+.sidebar-group,
+.sidebar-group a,
+.sidebar-group button,
+.nav-anchor,
+.nav-dropdown-item {
+  font-size: 0.875rem !important; /* 14px */
+  line-height: 1.5 !important;
+  padding-top: 0.625rem !important;
+  padding-bottom: 0.625rem !important;
+}
+
+/* Sidebar hover - no background, only text color + weight change */
+#sidebar a:hover,
+#sidebar a:hover *,
+#sidebar button:hover,
+#sidebar button:hover *,
+#sidebar-content a:hover,
+#sidebar-content a:hover *,
+#sidebar-content button:hover,
+#sidebar-content button:hover * {
+  background: transparent !important;
+  background-color: transparent !important;
+  font-weight: 700 !important;
+  color: #6366F1 !important;
+}
+
+.dark #sidebar a:hover,
+.dark #sidebar a:hover *,
+.dark #sidebar button:hover,
+.dark #sidebar button:hover *,
+.dark #sidebar-content a:hover,
+.dark #sidebar-content a:hover *,
+.dark #sidebar-content button:hover,
+.dark #sidebar-content button:hover * {
+  color: #818CF8 !important;
+}
+
+/* Active sidebar item - full width via pseudo-element (no layout shift) */
+li:has(> a[class*="bg-primary"]) {
+  position: relative !important;
+  overflow: visible !important;
+}
+
+li:has(> a[class*="bg-primary"])::before {
+  content: '' !important;
+  position: absolute !important;
+  inset: 0 !important;
+  left: -9999px !important;
+  right: -9999px !important;
+  background-color: rgba(99, 102, 241, 0.1) !important;
+  pointer-events: none !important;
+  z-index: 0 !important;
+}
+
+.dark li:has(> a[class*="bg-primary"])::before {
+  background-color: rgba(129, 140, 248, 0.1) !important;
+}
+
+a[class*="bg-primary"] {
+  background: transparent !important;
+  position: relative !important;
+  z-index: 1 !important;
+  font-weight: 700 !important;
+  text-shadow: none !important;
+  border-radius: 0 !important;
+}
+
+/* Increase sidebar group headings */
+.sidebar-group-header,
+.sidebar-title {
+  font-size: 0.875rem !important; /* 14px for group headings */
+  font-weight: 600 !important;
+}
+
+/* Increase navigation items font size */
+#navigation-items a,
+#navigation-items button {
+  font-size: 0.875rem !important; /* 14px */
+}
+
+/* Thinner sidebar border */
+#sidebar {
+  border-right-width: 1px !important;
+  border-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Dark mode sidebar border */
+.dark #sidebar {
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Custom scrollbar - thinner and nicer */
+#sidebar::-webkit-scrollbar,
+#sidebar-content::-webkit-scrollbar {
+  width: 4px !important;
+}
+
+#sidebar::-webkit-scrollbar-track,
+#sidebar-content::-webkit-scrollbar-track {
+  background: transparent !important;
+}
+
+#sidebar::-webkit-scrollbar-thumb,
+#sidebar-content::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.15) !important;
+  border-radius: 4px !important;
+}
+
+#sidebar::-webkit-scrollbar-thumb:hover,
+#sidebar-content::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.25) !important;
+}
+
+/* Dark mode scrollbar */
+.dark #sidebar::-webkit-scrollbar-thumb,
+.dark #sidebar-content::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15) !important;
+}
+
+.dark #sidebar::-webkit-scrollbar-thumb:hover,
+.dark #sidebar-content::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.25) !important;
+}
+
+/* Top navigation bar - fixed background, no scroll effect */
+/* Use :has(#search-bar-entry) to target ONLY the topbar, not the TOC sidebar */
+[class*="sticky"]:has(#search-bar-entry) {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background-color: #fafafb !important;
+  background: #fafafb !important;
+  transition: none !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.07) !important;
+  box-shadow: none !important;
+}
+
+[class*="sticky"]:has(#search-bar-entry) > div,
+[class*="sticky"]:has(#search-bar-entry) > div > div {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background-color: transparent !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border-bottom: none !important;
+  border: none !important;
+}
+
+.dark [class*="sticky"]:has(#search-bar-entry) {
+  background-color: #1a1915 !important;
+  background: #1a1915 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07) !important;
+}
+
+.dark [class*="sticky"]:has(#search-bar-entry) > div,
+.dark [class*="sticky"]:has(#search-bar-entry) > div > div {
+  background-color: transparent !important;
+  background: transparent !important;
+}
+
+/* Dark mode page background - warm dark like Anthropic docs */
+.dark,
+.dark body,
+.dark html,
+.dark #__next,
+.dark main,
+.dark [class*="Layout"],
+.dark [class*="Content"],
+.dark #sidebar,
+.dark #navbar,
+.dark nav.sticky.top-0,
+.dark [class*="TopNav"],
+.dark [class*="topnav"] {
+  background-color: #1a1915 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background-color: #1a1915 !important;
+  background: #1a1915 !important;
+  transition: none !important;
+}
+
+/* Remove all shadows and overlays from sidebar */
+#sidebar,
+#sidebar *,
+#sidebar-content,
+#sidebar-content *,
+[class*="Sidebar"],
+[class*="Sidebar"] *,
+[class*="sidebar"],
+[class*="sidebar"] *,
+[class*="Search"],
+[class*="search"],
+[class*="fade"],
+[class*="Fade"],
+[class*="shadow"],
+[class*="Shadow"],
+[class*="overlay"],
+[class*="Overlay"],
+[class*="gradient"],
+[class*="Gradient"],
+[class*="mask"],
+[class*="Mask"] {
+  box-shadow: none !important;
+  text-shadow: none !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+}
+
+/* Remove pseudo-element shadows/gradients everywhere in sidebar */
+#sidebar::before,
+#sidebar::after,
+#sidebar *::before,
+#sidebar *::after,
+[class*="Sidebar"]::before,
+[class*="Sidebar"]::after,
+[class*="Sidebar"] *::before,
+[class*="Sidebar"] *::after,
+[class*="sidebar"]::before,
+[class*="sidebar"]::after,
+[class*="sidebar"] *::before,
+[class*="sidebar"] *::after,
+#navigation-items::before,
+#navigation-items::after,
+nav::before,
+nav::after {
+  box-shadow: none !important;
+  background: transparent !important;
+  background-image: none !important;
+  opacity: 0 !important;
+  display: none !important;
+  visibility: hidden !important;
+}
+
+/* Restore active sidebar item background pseudo-element (higher specificity than #sidebar *::before) */
+#sidebar li:has(> a[class*="bg-primary"])::before,
+#sidebar-content li:has(> a[class*="bg-primary"])::before {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  background: rgba(99, 102, 241, 0.1) !important;
+  background-image: none !important;
+}
+
+.dark #sidebar li:has(> a[class*="bg-primary"])::before,
+.dark #sidebar-content li:has(> a[class*="bg-primary"])::before {
+  background: rgba(129, 140, 248, 0.1) !important;
+}
+
+/* Remove shadow from header/navbar/logo area */
+header,
+header *,
+#navbar,
+#navbar *,
+[class*="Header"],
+[class*="Header"] *,
+[class*="header"],
+[class*="header"] *,
+[class*="Logo"],
+[class*="logo"],
+[class*="Nav"],
+[class*="nav"] {
+  box-shadow: none !important;
+}
+
+header::before,
+header::after,
+header *::before,
+header *::after,
+#navbar::before,
+#navbar::after,
+#navbar *::before,
+#navbar *::after,
+[class*="Header"]::before,
+[class*="Header"]::after,
+[class*="Header"] *::before,
+[class*="Header"] *::after,
+[class*="Logo"]::before,
+[class*="Logo"]::after,
+[class*="logo"]::before,
+[class*="logo"]::after {
+  box-shadow: none !important;
+  background: transparent !important;
+  background-image: none !important;
+  opacity: 0 !important;
+  display: none !important;
+  visibility: hidden !important;
+}
+
+/* Remove gradient overlay at top of sidebar */
+.sticky.top-0.h-8,
+.bg-gradient-to-b,
+[class*="bg-gradient-to-b"] {
+  display: none !important;
+}
+
+/* Add spacing to top of sidebar content to compensate for hidden gradient */
+#sidebar-content,
+[class*="sidebar-content"],
+[class*="SidebarContent"] {
+  padding-top: 1.5rem !important;
+}
+
+/* Remove left/right padding and margins - maximize content space */
+body,
+html,
+#__next,
+main,
+[class*="Layout"],
+[class*="Container"],
+[class*="container"],
+[class*="Wrapper"],
+[class*="wrapper"] {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  max-width: 100% !important;
+}
+
+/* Sidebar */
+#sidebar,
+#sidebar-content,
+[class*="Sidebar"],
+aside {
+  overflow-x: hidden !important;
+}
+
+#sidebar,
+[class*="Sidebar"]:not([class*="sidebar-content"]) {
+  padding-left: 0.75rem !important;
+  padding-right: 0.75rem !important;
+}
+
+/* Main content and heading - narrower for cleaner look */
+article,
+[class*="prose"],
+.prose {
+  max-width: 800px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  font-size: 1rem !important; /* 16px */
+  line-height: 1.75 !important;
+}
+
+/* Consistent border radius for all content images */
+article img,
+[class*="prose"] img,
+.prose img,
+[class*="Frame"] img,
+[class*="frame"] img {
+  border-radius: 0.5rem !important;
+}
+
+/* Table content - larger font */
+table,
+table td,
+table th,
+[class*="prose"] table,
+.prose table {
+  font-size: 1rem !important;
+}
+
+/* Page heading wrapper - align with main content */
+.space-y-2\.5,
+[class*="space-y-2"] {
+  max-width: 800px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  margin-bottom: 2rem !important;
+}
+
+/* Don't override internal layout of heading children */
+.space-y-2\.5 > *,
+[class*="space-y-2"] > * {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  max-width: 100% !important;
+}
+
+/* Page description - smaller and closer to title */
+article > p:first-of-type,
+[class*="prose"] > p:first-of-type,
+.prose > p:first-child,
+[class*="description"],
+.lead {
+  font-size: 0.95rem !important;
+  margin-top: -2rem !important;
+  margin-bottom: 3rem !important;
+  color: rgba(156, 163, 175, 1) !important;
+}
+
+/* Header - remove max-width and centering (exclude search modal) */
+header [class*="max-w-8xl"] {
+  max-width: 100% !important;
+}
+
+header [class*="mx-auto"] {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+/* Header - padding */
+[class*="lg:px-12"],
+[class*="px-4"] {
+  padding-left: 1.5rem !important;
+  padding-right: 1.5rem !important;
+}
+
+/* Force sidebar to the far left */
+#sidebar,
+[class*="Sidebar"],
+aside {
+  left: 0 !important;
+  margin-left: 0 !important;
+}
+
+/* Force top navbar/header to the far left */
+#navbar,
+header,
+nav.sticky.top-0,
+[class*="TopNav"],
+[class*="topnav"],
+[class*="Navbar"],
+[class*="Header"] {
+  left: 0 !important;
+  margin-left: 0 !important;
+  padding-left: 0 !important;
+}
+
+/* Remove any centering wrappers in header */
+header > div,
+#navbar > div,
+nav > div {
+  margin-left: 0 !important;
+  max-width: none !important;
+}
+

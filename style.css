@@ -398,6 +398,15 @@ article,
   line-height: 1.75 !important;
 }
 
+/* Consistent border radius for all content images */
+article img,
+[class*="prose"] img,
+.prose img,
+[class*="Frame"] img,
+[class*="frame"] img {
+  border-radius: 0.5rem !important;
+}
+
 /* Table content - larger font */
 table,
 table td,
